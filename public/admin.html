@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Forno Nero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ========== LOGIN SCREEN ========== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <a href="/" class="login-back">← Back to store</a>
+      <div class="login-logo">🍕</div>
+      <h1>Forno Nero Admin</h1>
+      <p class="subtle">Staff access only. Enter your password to continue.</p>
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="••••••••" required autofocus />
+          <span class="hint error" id="loginError" hidden>Wrong password — try again.</span>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== ADMIN DASHBOARD ========== -->
+  <div id="dashboard" class="admin-dashboard" hidden>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <a href="/" class="admin-brand">🍕 Forno&nbsp;Nero</a>
+      <nav aria-label="Admin sections">
+        <ul>
+          <li><a href="#overview" class="active" data-tab="overview">📊 Overview</a></li>
+          <li><a href="#list" data-tab="list">🍕 All Pizzas</a></li>
+          <li><a href="#add" data-tab="add">➕ Add Pizza</a></li>
+          <li><a href="#update" data-tab="update">✏️ Update Pizza</a></li>
+          <li><a href="#delete" data-tab="delete">🗑️ Delete Pizza</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="logout-btn" id="logoutBtn">Sign out</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+
+      <!-- Overview -->
+      <section class="admin-section active" id="tab-overview">
+        <header class="admin-header">
+          <h1>Overview</h1>
+          <p class="subtle">Quick snapshot of your menu.</p>
+        </header>
+        <div class="stat-grid">
+          <div class="stat-card"><span id="statTotal">—</span><label>Total pizzas</label></div>
+          <div class="stat-card"><span id="statVeg">—</span><label>Veg options</label></div>
+          <div class="stat-card"><span id="statNonVeg">—</span><label>Non-veg options</label></div>
+          <div class="stat-card"><span id="statAvg">—</span><label>Average price</label></div>
+        </div>
+      </section>
+
+      <!-- All pizzas -->
+      <section class="admin-section" id="tab-list">
+        <header class="admin-header">
+          <h1>All Pizzas</h1>
+          <p class="subtle">Click any row to jump straight to its Update form.</p>
+        </header>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>ID</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <tr><td colspan="5" class="empty">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Add -->
+      <section class="admin-section" id="tab-add">
+        <header class="admin-header">
+          <h1>Add Pizza</h1>
+          <p class="subtle">Create a new item on the menu.</p>
+        </header>
+        <form id="addItemForm" class="admin-form" novalidate>
+          <div class="field">
+            <label for="name">Pizza name</label>
+            <input type="text" id="name" required maxlength="80" placeholder="e.g. Paneer Tikka" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="price">Price (₹)</label>
+              <input type="number" id="price" required min="0" step="1" placeholder="199" />
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" required>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Gourmet">Gourmet</option>
+                <option value="Spicy">Spicy</option>
+                <option value="Dessert">Dessert</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="image">Image URL (optional)</label>
+            <input type="url" id="image" placeholder="https://…" />
+          </div>
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" required maxlength="300" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Add to Menu</button>
+        </form>
+      </section>
+
+      <!-- Update -->
+      <section class="admin-section" id="tab-update">
+        <header class="admin-header">
+          <h1>Update Pizza</h1>
+          <p class="subtle">Choose a pizza from the list, then edit any field.</p>
+        </header>
+        <form id="updateItemForm" class="admin-form" novalidate>
+          <div class="field">
+            <label for="updateSelect">Choose pizza</label>
+            <select id="updateSelect">
+              <option value="">— Select a pizza —</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="updateId">Pizza ID (auto-filled)</label>
+            <input type="text" id="updateId" required />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="updateName">New name</label>
+              <input type="text" id="updateName" maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="updatePrice">New price (₹)</label>
+              <input type="number" id="updatePrice" min="0" step="1" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="updateDescription">New description</label>
+            <textarea id="updateDescription" maxlength="300" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Update Pizza</button>
+        </form>
+      </section>
+
+      <!-- Delete -->
+      <section class="admin-section" id="tab-delete">
+        <header class="admin-header">
+          <h1>Delete Pizza</h1>
+          <p class="subtle">Removing a pizza is permanent. Type DELETE to confirm.</p>
+        </header>
+        <form id="deleteItemForm" class="admin-form danger-zone" novalidate>
+          <div class="field">
+            <label for="deleteSelect">Choose pizza</label>
+            <select id="deleteSelect">
+              <option value="">— Select a pizza —</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deleteId">Pizza ID</label>
+            <input type="text" id="deleteId" required />
+          </div>
+          <div class="confirm-wrap" id="deleteConfirmWrap" hidden>
+            <p>Type <code>DELETE</code> to confirm deletion of <strong id="deleteTargetName"></strong>.</p>
+            <input type="text" id="deleteConfirm" placeholder="DELETE" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn-danger" id="deleteSubmitBtn" disabled>Delete Pizza</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
